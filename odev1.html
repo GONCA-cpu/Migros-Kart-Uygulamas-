@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MİGROS</title>
+</head>
+<body>
+     <script src ="MigrosBase.js"></script>
+     <script src ="Musteri.js"></script>
+    <script src ="Main.js"></script>
+</body>
+</html>
+
+
+let mesaj = `
+Migrosa hoşgeldiniz.
+Money kartınız var mı ?
+1-evet
+2-hayır`;
+
+const urunler = [
+    { urunIsmi: "Süt", fiyat: 15 },
+    { urunIsmi: "Bebek bezi", fiyat: 100 },
+    { urunIsmi: "Kuşbaşı", fiyat: 220 }
+];
+
+let sonuc = confirm(mesaj);
+let odenecekTutar;
+
+if (sonuc) {
+    let isim = prompt("Adınızı giriniz:");
+    let soyisim = prompt("Soyisminizi giriniz:");
+    const musteri = new Musteri(isim, soyisim, sonuc, urunler);
+    odenecekTutar = musteri.hesapla();
+
+    alert(`Müşteri bilgileri: ${isim} ${soyisim}
+Ödenecek tutar: ${odenecekTutar} TL`);
+} else {
+    const musteri = new Musteri(null, null, sonuc, urunler);
+    odenecekTutar = musteri.hesapla();
+    alert(`Ödenecek tutar: ${odenecekTutar} TL`);
+}
